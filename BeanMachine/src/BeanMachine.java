@@ -86,13 +86,11 @@ public class BeanMachine {
             System.out.println();
         }
 
-        // Print slot numbers
         for (int i = 0; i < slotAmount; i++) {
             System.out.print("- ");
         }
         System.out.println();
 
-        // Slot numbers
         for (int i = 0; i < slotAmount; i++) {
             System.out.print(i + " ");
         }
