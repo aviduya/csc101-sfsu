@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class BeanMachine {
 
-    public static void main() {
+    public static void main(String[] args) {
         int ballAmount;
         int slotAmount;
 
@@ -49,71 +49,55 @@ public class BeanMachine {
 
                 }
 
-
-        System.out.println(ballAmount);
-        System.out.println(slotAmount);
-        int[][] balls = new int[ballAmount][slotAmount];
         int[] slots = new int[slotAmount];
-        int height = 0;
+        int maxHeight = 0;
 
+        // Ball Simulation
         Random rand = new Random();
-        for (int i = 0; i < balls.length; i++) {
-            balls[i] = new int[slotAmount - 1];
+        for (int i = 0; i < ballAmount; i++) {
             int rightCount = 0;
 
-            for (int j = 0; j < balls[i].length; j++) {
+            for (int j = 0; j < slotAmount - 1; j++) {
                 int num = rand.nextInt(0, 100);
-                if (num > 50) {
-                    balls[i][j] = 1;
+
+                if (num >= 50) {
                     rightCount++;
-                    IO.print("R");
+                    System.out.print("R");
                 } else {
-                    balls[i][j] = 0;
-                    IO.print("L");
+                    System.out.print("L");
                 }
-
             }
-            IO.print("\n");
-            slots[rightCount] += 1;
+
+            System.out.println();
+            slots[rightCount]++;
+            maxHeight = Math.max(maxHeight, slots[rightCount]);
         }
 
-
-        for (int i = 0; i < slots.length; i++) {
-            if (slots[i] > height) {
-                height = slots[i];
-
-            }
-        }
-
-        for (int i = 0; i < slots.length; i++) {
-            IO.print(" " + "-" + " ");
-        }
-        IO.println("");
-        for (int i = 0; i < slots.length; i++) {
-            IO.print(" " + i + " ");
-        }
-
-        IO.println("\n\n");
-
-        for (int i = height; i != 0; i--) {
+        System.out.println();
+        // Histogram
+        for (int i = maxHeight; i > 0; i--) {
             for (int j = 0; j < slots.length; j++) {
                 if (slots[j] >= i) {
-                    IO.print(" O ");
+                    System.out.print("O ");
                 } else {
-                    IO.print("   ");
+                    System.out.print("  ");
                 }
             }
-            IO.print("\n");
-
+            System.out.println();
         }
 
+        // Print slot numbers
+        for (int i = 0; i < slotAmount; i++) {
+            System.out.print("- ");
+        }
+        System.out.println();
 
-        for (int i = 0; i < slots.length; i++) {
-            IO.print(" " + "-" + " ");
+        // Slot numbers
+        for (int i = 0; i < slotAmount; i++) {
+            System.out.print(i + " ");
         }
-        IO.println("");
-        for (int i = 0; i < slots.length; i++) {
-            IO.print(" " + i + " ");
-        }
+        System.out.println();
+
+        input.close();
     }
 }
