@@ -43,10 +43,14 @@ public class TicTacToe {
      * @param player symbol that will fill coordinate.
      * @return if move is valid.
      */
-    public static boolean insertMove(char[][] board, int row, int col, char player) {
-
+    public static boolean insertMove(
+        char[][] board,
+        int row,
+        int col,
+        char player
+    ) {
         // Check if attempted move is within bounds of board.
-        if ((row > 2 || row < 0) || (col > 2 || col < 0)) {
+        if (row > 2 || row < 0 || col > 2 || col < 0) {
             return false;
         }
 
@@ -74,7 +78,6 @@ public class TicTacToe {
 
         // Iterate over the board size.
         for (int i = 0; i < board.length; i++) {
-
             // Assign 3 row winning coordinates on player move for checking.
             a = board[i][0];
             b = board[i][1];
@@ -115,11 +118,10 @@ public class TicTacToe {
         return false;
     }
 
-
     /**
      * Game loop that plays throughout a series.
      *
-     * @param board       the gameboard in 2D array char.
+     * @param board the gameboard in 2D array char.
      * @param firstPlayer the starting player for the series
      * @return result of the game with the winner symbol or tie
      */
@@ -131,13 +133,19 @@ public class TicTacToe {
         while (true) {
             displayBoard(board);
 
-            System.out.print("Player " + currentPlayer + " enter move (row col): ");
+            System.out.print(
+                "Player " + currentPlayer + " enter move (row col): "
+            );
             int row = input.nextInt();
             int col = input.nextInt();
 
             // Assigns the symbol to the specified coordinate; if assignment invalid, repeats question and re-assigns.
             while (!insertMove(board, row, col, currentPlayer)) {
-                System.out.print("Invalid move. Player " + currentPlayer + " enter move (row col): ");
+                System.out.print(
+                    "Invalid move. Player " +
+                        currentPlayer +
+                        " enter move (row col): "
+                );
                 row = input.nextInt();
                 col = input.nextInt();
             }
@@ -162,11 +170,8 @@ public class TicTacToe {
                     default -> currentPlayer;
                 };
             }
-
-
         }
     }
-
 
     public static void main(String[] args) {
         int xWinCount = 0;
@@ -178,9 +183,9 @@ public class TicTacToe {
 
         // Starting board
         char[][] board = {
-                {' ', ' ', ' '},
-                {' ', ' ', ' '},
-                {' ', ' ', ' '}
+            { ' ', ' ', ' ' },
+            { ' ', ' ', ' ' },
+            { ' ', ' ', ' ' },
         };
 
         // Plays a series until 2 wins is achieved by either symbol
@@ -204,7 +209,9 @@ public class TicTacToe {
             }
 
             // Game n completed and counter incremented.
-            System.out.println("Score: " + "X: " + xWinCount + " - " + "O: " + oWinCount);
+            System.out.println(
+                "Score: " + "X: " + xWinCount + " - " + "O: " + oWinCount
+            );
 
             gameCount++;
 
@@ -214,14 +221,13 @@ public class TicTacToe {
                 case 'O' -> 'X';
                 default -> firstPlayer;
             };
-
         }
 
+        // Series winner
         if (xWinCount == 2) {
             System.out.println("Player X wins the series!");
         } else {
             System.out.println("Player O wins the series!");
         }
-
     }
 }
