@@ -1,82 +1,66 @@
 import java.util.Scanner;
 
 public class Problems {
-    public void runq12() {
-        double principal, rate, time, interest;
+
+    public void run1() {
+        /*
+        Write a Java program that sums of all the even numbers between 0 and 150. Please print the sum to the console after the loop
+        */
+        int total = 0;
+        for (int i = 0; i <= 150; i++) {
+            if (i % 2 == 0) {
+                total += i;
+            }
+        }
+        IO.print(total);
+    }
+
+    public void run2() {
+        for (int i = 0; i <= 6; i++) {
+            for (int j = 0; j < i; j++) {
+                IO.print("* ");
+            }
+            IO.println();
+        }
+    }
+
+    public void run3() {
         Scanner input = new Scanner(System.in);
-        System.out.print("Enter principle amount: ");
-        principal = input.nextDouble();
-        System.out.print("Enter rate of interest (in %): ");
-        rate = input.nextDouble();
-        System.out.print("Enter the time period (in years): ");
-        time = input.nextDouble();
+        int count = 0;
+        int sum = 0;
 
-        double simpleInterest = (principal * rate * time) / 100.0;
-        double totalWithInterest = simpleInterest + principal;
-
-        System.out.printf("The simple interest is $%.2f\n", simpleInterest);
-        System.out.printf("The total amount after interest is: $%.2f", totalWithInterest);
-
-    }
-
-    public void runq11() {
-        double balance = 1000;
-        int choice;
-        double amount = 0.0;
-
-        Scanner in = new Scanner(System.in);
-        System.out.print("Current balance: $" + balance + "\n");
-        System.out.print("Press 1 to withdraw or 2 to deposit: ");
-        choice = in.nextInt();
-
-        switch (choice) {
-            case 1:
-                System.out.print("Please enter amount to withdraw: $");
-                balance -= in.nextDouble();
+        while (input.hasNextInt()) {
+            int value = input.nextInt();
+            if (value == -1) {
                 break;
-            case 2:
-                System.out.print("Please enter amount to Deposit: $");
-                balance += in.nextDouble();
-                break;
-            default:
-                System.out.print("Invalid Choice, try again.");
-                break;
+            }
+            count++;
+            sum += value;
         }
-        System.out.printf("Transaction Successful. Your new balance is: $%.2f\n", balance);
-
-
+        IO.println("Average: " + sum / count);
+        input.close();
     }
 
-    public void run10() {
-        Scanner in = new Scanner(System.in);
-        final double TIER1 = 0.10;
-        final double TIER2 = 0.15;
-        final double TIER3 = 0.20;
-        int consumption = 0;
-        double totalDue = 0.0;
+    public static void run4() {
+        /*
+        Write a method named findMax that takes in a single dimensional array of ints and returns the maximum
+        value in that array. You can assume the array is NOT empty (has at least 1 value)
+        */
 
-        System.out.print("Please enter your consumption: ");
-        consumption = in.nextInt();
-
-        if (consumption <= 100) {
-            totalDue = consumption * TIER1;
-        } else if (consumption > 101 && consumption <= 300) {
-            totalDue = consumption * TIER2;
-        } else if (consumption > 300) {
-            totalDue = consumption * TIER3;
-        }
-
-        System.out.printf("Total bill due: $%.2f", totalDue);
-
+        int[] numsArray = { 1, 12, 241, 32, 34, 234, 5, 534, 4, 17, 6324 };
+        int maxValue = find_max(numsArray);
+        IO.println(maxValue);
     }
 
-    public void q6() {
-        int i = 0;
-        while (i < 20) {
-
+    public static int find_max(int[] inputArray) {
+        int max = 0;
+        for (int i = 0; i < inputArray.length; i++) {
+            if (inputArray[i] > max) {
+                max = inputArray[i];
+            } else {
+                continue;
+            }
         }
+        return max;
     }
-
-
-
 }
